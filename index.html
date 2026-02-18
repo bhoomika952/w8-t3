@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks Calculator</title>
+</head>
+<body>
+
+<center>
+
+<h2>Enter Marks for 5 Subjects</h2>
+
+<input type="number" id="m1" placeholder="Data Structure"><br><br>
+<input type="number" id="m2" placeholder="Linear Algebra"><br><br>
+<input type="number" id="m3" placeholder="Operating System"><br><br>
+<input type="number" id="m4" placeholder="COA"><br><br>
+<input type="number" id="m5" placeholder="Computer Network"><br><br>
+
+<button onclick="findResult()">Calculate</button>
+
+<p id="result"></p>
+
+</center>
+
+<script>
+function findResult()
+{
+    var a = parseInt(document.getElementById("m1").value);
+    var b = parseInt(document.getElementById("m2").value);
+    var c = parseInt(document.getElementById("m3").value);
+    var d = parseInt(document.getElementById("m4").value);
+    var e = parseInt(document.getElementById("m5").value);
+
+    if(isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d) || isNaN(e))
+    {
+        document.getElementById("result").innerHTML = "Please enter all marks";
+        return;
+    }
+
+    var total = a + b + c + d + e;
+    var avg = total / 5;
+    var grade = "";
+
+    if(avg >= 90)
+        grade = "A";
+    else if(avg >= 75)
+        grade = "B";
+    else if(avg >= 60)
+        grade = "C";
+    else if(avg >= 50)
+        grade = "D";
+    else
+        grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+        "Total Marks = " + total +
+        "<br>Average = " + avg +
+        "<br>Grade = " + grade;
+}
+</script>
+
+</body>
+</html>
